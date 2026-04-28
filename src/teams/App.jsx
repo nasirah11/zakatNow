@@ -5,6 +5,8 @@ import ZakatCalculator from "./pages/ZakatCalculator";
 import ResultPage from "./pages/ResultPage";
 import PaymentPage from "./pages/PaymentPage";
 import TransferPage from "./pages/TransferPage";
+import Dashboard from "./pages/Dashboard";
+import UpdateNisabRate from "./pages/UpdateNisabRate";
 import "./App.css";
 import "./Styles/ZakatCalculator.css";
 
@@ -16,6 +18,7 @@ export default function App() {
   };
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userRole, setUserRole] = useState("user");
   const [authPage, setAuthPage] = useState("login"); // "login" or "register"
   const [page, setPage] = useState("calculator");
   const [result, setResult] = useState(defaultResult);
@@ -35,8 +38,11 @@ export default function App() {
   useEffect(() => {
     // Check if user is already logged in
     const loggedIn = localStorage.getItem("isLoggedIn");
+    const storedRole = localStorage.getItem("userRole");
     if (loggedIn) {
       setIsLoggedIn(true);
+      setUserRole(storedRole === "admin" ? "admin" : "user");
+      setPage(storedRole === "admin" ? "dashboard" : "calculator");
     }
   }, []);
 
@@ -58,14 +64,20 @@ export default function App() {
     alert("Calculation result saved successfully.");
   };
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = (role = "user") => {
     setIsLoggedIn(true);
+    setUserRole(role);
     setAuthPage("login");
+    setPage(role === "admin" ? "dashboard" : "calculator");
+    localStorage.setItem("userRole", role);
   };
 
   const handleRegisterSuccess = () => {
     setIsLoggedIn(true);
+    setUserRole("user");
     setAuthPage("login");
+    setPage("calculator");
+    localStorage.setItem("userRole", "user");
   };
 
   const handleGoToRegister = () => {
@@ -79,8 +91,18 @@ export default function App() {
   const handleLogout = () => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("userEmail");
+    localStorage.removeItem("userRole");
     setIsLoggedIn(false);
+    setUserRole("user");
     setPage("calculator");
+  };
+
+  const handleAdminGoToDashboard = () => {
+    setPage("dashboard");
+  };
+
+  const handleAdminGoToNisab = () => {
+    setPage("nisab");
   };
 
   const handleReset = () => {
@@ -182,6 +204,61 @@ export default function App() {
             <Register onRegisterSuccess={handleRegisterSuccess} onBackToLogin={handleBackToLogin} />
           )}
         </>
+      ) : userRole === "admin" ? (
+        <div className="app-shell">
+          <div className="app-header-logout">
+            <span>👤 {localStorage.getItem("userEmail") || "Admin"}</span>
+            <button
+              onClick={handleLogout}
+              className="logout-btn"
+              title="Logout"
+            >
+              🚪 Logout
+            </button>
+          </div>
+
+          {page === "dashboard" ? (
+            <Dashboard
+              currentNisab={{ value: 5247.45, goldPrice: 273.65, year: 2026 }}
+              currentNisabUpdatedAt="2 hours ago"
+              totalUsers={1524}
+              zakatThisYear={42340.5}
+              successfulPayments={124}
+              pendingPayments={18}
+              users={[
+                { id: "U001", name: "Amir", email: "amir@example.com", status: "Active", registeredAt: "2026-04-01" },
+                { id: "U002", name: "Siti", email: "siti@example.com", status: "Active", registeredAt: "2026-04-03" },
+                { id: "U003", name: "Hassan", email: "hassan@example.com", status: "Inactive", registeredAt: "2026-03-28" },
+              ]}
+              calculations={[
+                { id: "C001", name: "Amir", method: "Profit & Loss", amount: 560.75, status: "Completed", createdAt: "2026-04-22" },
+                { id: "C002", name: "Siti", method: "Working Capital", amount: 420.25, status: "Pending", createdAt: "2026-04-20" },
+              ]}
+              payments={[
+                { id: "P001", name: "Amir", gateway: "FPX", amount: 560.75, status: "Success", paidAt: "2026-04-22" },
+              ]}
+              activities={[
+                { id: "A001", type: "user", title: "New user registered", subtitle: "A new account was created" },
+                { id: "A002", type: "calc", title: "Nisab calculation done", subtitle: "A new zakat calculation completed" },
+                { id: "A003", type: "success", title: "Payment approved", subtitle: "Payment successfully processed" },
+              ]}
+              onGoNisab={handleAdminGoToNisab}
+            />
+          ) : (
+            <UpdateNisabRate
+              data={{ year: 2026, goldPrice: 273.65, nisabValue: 5247.45 }}
+              history={[
+                { id: 1, effectiveDate: "2026-04-01", goldPrice: 270.0, nisabValue: 5200.0, status: "Active", updatedBy: "Admin", active: true },
+                { id: 2, effectiveDate: "2026-01-15", goldPrice: 265.0, nisabValue: 5100.0, status: "Inactive", updatedBy: "Admin", active: false },
+              ]}
+              onUpdate={() => {}}
+              onDelete={() => {}}
+              onGoDashboard={handleAdminGoToDashboard}
+              onGoNisab={handleAdminGoToNisab}
+              onGoManageData={() => {}}
+            />
+          )}
+        </div>
       ) : (
         <div className="app-shell">
           <div className="app-header-logout">

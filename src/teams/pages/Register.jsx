@@ -1,14 +1,16 @@
 import React, { useState } from "react";
-import "../Styles/Login.css";
+import "../Styles/Register.css";
 
-function Login({ onLoginSuccess, onGoToRegister }) {
+function Register({ onRegisterSuccess, onBackToLogin }) {
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = async () => {
-    if (!email || !password) {
+  const handleRegister = async () => {
+    if (!username || !email || !password || !confirmPassword) {
       setMessage("⚠️ Please fill in all fields");
       return;
     }
@@ -18,38 +20,46 @@ function Login({ onLoginSuccess, onGoToRegister }) {
       return;
     }
 
+    if (password !== confirmPassword) {
+      setMessage("❌ Passwords do not match");
+      return;
+    }
+
     setIsLoading(true);
     setMessage("");
 
     // Simulate API call
     setTimeout(() => {
-      setMessage("✅ Login successful!");
+      setMessage("✅ Registration successful!");
       setTimeout(() => {
-        // Store login state
+        // Store registration and auto-login
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("userEmail", email);
-        onLoginSuccess();
+        localStorage.setItem("userName", username);
+        onRegisterSuccess();
       }, 800);
     }, 1000);
   };
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
-      handleLogin();
+      handleRegister();
     }
   };
 
   const resetForm = () => {
+    setUsername("");
     setEmail("");
     setPassword("");
+    setConfirmPassword("");
     setMessage("");
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
+    <div className="register-container">
+      <div className="register-card">
         <h1 className="title">🕌 ZakatNow</h1>
-        <p className="subtitle">Welcome back! Please sign in to your account</p>
+        <p className="subtitle">Join our community. Create your account</p>
 
         {message && (
           <div className={`message ${message.includes("✅") ? "success" : message.includes("⚠️") ? "warning" : "error"}`}>
@@ -57,7 +67,21 @@ function Login({ onLoginSuccess, onGoToRegister }) {
           </div>
         )}
 
-        <form className="login-form" onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
+        <form className="register-form" onSubmit={(e) => { e.preventDefault(); handleRegister(); }}>
+          <div>
+            <label htmlFor="username">Full Name</label>
+            <input
+              id="username"
+              type="text"
+              placeholder="Enter your full name"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              onKeyPress={handleKeyPress}
+              disabled={isLoading}
+              autoComplete="name"
+            />
+          </div>
+
           <div>
             <label htmlFor="email">Email Address</label>
             <input
@@ -77,21 +101,35 @@ function Login({ onLoginSuccess, onGoToRegister }) {
             <input
               id="password"
               type="password"
-              placeholder="Enter your password"
+              placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               onKeyPress={handleKeyPress}
               disabled={isLoading}
-              autoComplete="current-password"
+              autoComplete="new-password"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="confirmPassword">Confirm Password</label>
+            <input
+              id="confirmPassword"
+              type="password"
+              placeholder="Confirm your password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              onKeyPress={handleKeyPress}
+              disabled={isLoading}
+              autoComplete="new-password"
             />
           </div>
 
           <button
             type="submit"
-            className="btn-dark"
+            className="btn-gold"
             disabled={isLoading}
           >
-            {isLoading ? "Signing In..." : "Sign In"}
+            {isLoading ? "Creating Account..." : "Create Account"}
           </button>
 
           <button
@@ -105,12 +143,12 @@ function Login({ onLoginSuccess, onGoToRegister }) {
         </form>
 
         <div className="auth-link">
-          Don't have an account?{" "}
-          <span onClick={onGoToRegister}>Create one now</span>
+          Already have an account?{" "}
+          <span onClick={onBackToLogin}>Sign in here</span>
         </div>
       </div>
     </div>
   );
 }
 
-export default Login;
+export default Register;

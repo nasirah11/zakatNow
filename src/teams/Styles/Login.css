@@ -1,15 +1,17 @@
-/* Modern Web Style Login/Register */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+/* Premium Gold Islamic Theme */
 .login-container {
   min-height: 100vh;
   width: 100%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f7e8bf;
+  font-family: 'Inter', sans-serif;
   padding: 20px;
   position: relative;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .login-container::before {
@@ -19,44 +21,40 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-  opacity: 0.5;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="islamic" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 10 L35 10 L30 20 Z M10 25 L20 25 L15 35 Z M40 25 L50 25 L45 35 Z M25 40 L35 40 L30 50 Z" fill="rgba(200,155,60,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23islamic)"/></svg>');
+  opacity: 0.3;
   pointer-events: none;
 }
 
 .login-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #fff8e8;
   padding: 40px;
   border-radius: 24px;
   width: 100%;
   max-width: 420px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(200, 155, 60, 0.2);
+  box-shadow: 0 20px 40px rgba(139, 101, 38, 0.1);
   position: relative;
   z-index: 1;
   animation: slideIn 0.6s ease-out;
+  margin-right: 10%;
 }
 
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateX(30px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
 .login-card .title {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cinzel', serif;
   text-align: center;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #4a3417;
   margin: 0 0 8px 0;
   font-size: 32px;
   font-weight: 700;
@@ -65,11 +63,10 @@
 
 .login-card .subtitle {
   text-align: center;
-  color: #64748b;
+  color: #8b6526;
   margin-bottom: 32px;
   font-size: 16px;
   font-weight: 400;
-  opacity: 0.8;
 }
 
 .login-form {
@@ -80,7 +77,7 @@
 
 .login-form label {
   margin-bottom: 6px;
-  color: #374151;
+  color: #4a3417;
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.025em;
@@ -91,6 +88,129 @@
   border: 2px solid #e5e7eb;
   border-radius: 12px;
   font-size: 16px;
+  background: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #c89b3c;
+  box-shadow: 0 4px 12px rgba(200, 155, 60, 0.2);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #c89b3c, #8b6526);
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(200, 155, 60, 0.3);
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(200, 155, 60, 0.4);
+}
+
+.btn-gold:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #c89b3c;
+  color: #c89b3c;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #c89b3c;
+  color: white;
+}
+
+.btn-outline:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-dark {
+  background: #4a3417;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: #2d1f0f;
+}
+
+.btn-dark:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.warning {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 24px;
+  color: #8b6526;
+  font-size: 14px;
+}
+
+.auth-link span {
+  color: #c89b3c;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.auth-link span:hover {
+  color: #8b6526;
+}
+
+.login-form input {
+  font-size: 16px;
   font-family: inherit;
   transition: all 0.3s ease;
   background: rgba(255, 255, 255, 0.8);
@@ -99,8 +219,8 @@
 
 .login-form input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #c89b3c;
+  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.1);
   background: rgba(255, 255, 255, 1);
   transform: translateY(-1px);
 }
@@ -111,7 +231,7 @@
 }
 
 .btn-dark {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #c89b3c, #8b6526);
   color: white;
   padding: 16px 24px;
   border: none;
@@ -142,7 +262,7 @@
 
 .btn-dark:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 10px 25px rgba(200, 155, 60, 0.3);
 }
 
 .btn-outline {
@@ -159,8 +279,8 @@
 
 .btn-outline:hover {
   background: rgba(229, 231, 235, 0.5);
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #c89b3c;
+  color: #c89b3c;
   transform: translateY(-1px);
 }
 
@@ -207,14 +327,14 @@
 }
 
 .auth-link span {
-  color: #667eea;
+  color: #c89b3c;
   cursor: pointer;
   font-weight: 600;
   transition: color 0.3s ease;
 }
 
 .auth-link span:hover {
-  color: #764ba2;
+  color: #8b6526;
   text-decoration: underline;
 }
 

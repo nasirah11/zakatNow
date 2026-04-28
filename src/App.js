@@ -1,5 +1,5 @@
 import React from "react";
-import HerApp from "./team_aiman/App";
+import HerApp from "./teams/App";
 
 function App() {
   return <HerApp />;

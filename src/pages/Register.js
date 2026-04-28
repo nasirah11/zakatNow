@@ -9,6 +9,7 @@ function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleRegister = () => {
     if (!username || !email || !password) {
@@ -21,63 +22,82 @@ function Register() {
       return;
     }
 
-    setMessage("✅ Registration successful!");
+    setIsLoading(true);
+    setMessage("");
 
-    setTimeout(() => navigate("/"), 800);
+    setTimeout(() => {
+      setIsLoading(false);
+      setMessage("✅ Registration successful!");
+      navigate("/");
+    }, 800);
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
+    <div className="auth-container">
 
-        <h1 className="title">ZakatNow</h1>
-        <p className="subtitle">Create new account</p>
+      {/* CENTER REGISTER */}
+      <div className="auth-center">
+        <div className="auth-card">
 
-        {message && (
-          <p style={{
-            textAlign: "center",
-            color: message.includes("✅") ? "green" : "red",
-            fontWeight: "500"
-          }}>
-            {message}
+          <h1 className="title">ZakatNow</h1>
+          <p className="subtitle">Create new account</p>
+
+          {message && (
+            <p className={`message ${message.includes("✅") ? "success" : "error"}`}>
+              {message}
+            </p>
+          )}
+
+          <div className="auth-form">
+
+            <label>Username</label>
+            <input
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+
+            <label>Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+
+            <label>Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <button
+              className="btn-dark"
+              onClick={handleRegister}
+              disabled={isLoading}
+            >
+              {isLoading ? "Registering..." : "Register"}
+            </button>
+
+            <button
+              className="btn-outline"
+              type="reset"
+              disabled={isLoading}
+            >
+              Clear Form
+            </button>
+
+          </div>
+
+          <p className="switch-text">
+            Already have an account?{" "}
+            <span onClick={() => navigate("/")}>
+              Login
+            </span>
           </p>
-        )}
 
-        <form className="login-form">
-
-          <label>Username</label>
-          <input value={username} onChange={(e) => setUsername(e.target.value)} />
-
-          <label>Email</label>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} />
-
-          <label>Password</label>
-          <input type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <button type="button" className="btn-dark" onClick={handleRegister}>
-            Register
-          </button>
-
-          <button type="reset" className="btn-outline">
-            Reset
-          </button>
-
-        </form>
-
-        <p style={{ textAlign: "center", marginTop: "10px" }}>
-          Already have an account?{" "}
-          <span
-            style={{ color: "#8b6526", cursor: "pointer" }}
-            onClick={() => navigate("/")}
-          >
-            Login
-          </span>
-        </p>
-
+        </div>
       </div>
+
     </div>
   );
 }
